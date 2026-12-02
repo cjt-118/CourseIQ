@@ -53,24 +53,6 @@ export default function App() {
     <header className="topbar"><div className="container nav"><button className="brand" onClick={reset} aria-label="CourseIQ home"><span className="brand-icon">▣</span> CourseIQ</button><span className="nav-label">Course Discovery · Sprint 5</span></div></header>
     <section className="hero"><div className="container hero-inner"><span className="eyebrow">MAKE INFORMED COURSE DECISIONS</span><h1>Find your next course.</h1><p>Explore courses, compare workload and difficulty, and discover what to expect before enrollment.</p></div></section>
     <main className="container main">
-      <form className="filters" role="search" aria-label="Search courses" onSubmit={e => e.preventDefault()}>
-        <label className="field department">
-          <span>Department</span>
-          <select value={filters.department} onChange={updateFilter('department')}>
-            {departments.map(d => <option key={d}>{d}</option>)}
-          </select>
-        </label>
-        <label className="field">
-          <span>Professor</span>
-          <input type="search" value={filters.professor} onChange={updateFilter('professor')} placeholder="e.g. Smith" />
-        </label>
-        <label className="field">
-          <span>Course code</span>
-          <input type="search" value={filters.code} onChange={updateFilter('code')} placeholder="e.g. CS 1501" />
-        </label>
-        <button type="button" className="clear-button" onClick={clearFilters} disabled={!hasActiveFilters(filters)}>Clear filters</button>
-      </form>
-
       <div className="section-title">
         <div><h2>Saved Courses</h2></div>
       </div>
@@ -94,6 +76,27 @@ export default function App() {
       <div className="saved-empty">
         <p>You haven't rated any courses yet. Courses you rate will appear here.</p>
       </div>
+
+      <div className="section-title">
+        <div><h2>Search Courses</h2></div>
+      </div>
+      <form className="filters" role="search" aria-label="Search courses" onSubmit={e => e.preventDefault()}>
+        <label className="field department">
+          <span>Department</span>
+          <select value={filters.department} onChange={updateFilter('department')}>
+            {departments.map(d => <option key={d}>{d}</option>)}
+          </select>
+        </label>
+        <label className="field">
+          <span>Professor</span>
+          <input type="search" value={filters.professor} onChange={updateFilter('professor')} placeholder="e.g. Smith" />
+        </label>
+        <label className="field">
+          <span>Course code</span>
+          <input type="search" value={filters.code} onChange={updateFilter('code')} placeholder="e.g. CS 1501" />
+        </label>
+        <button type="button" className="clear-button" onClick={clearFilters} disabled={!hasActiveFilters(filters)}>Clear filters</button>
+      </form>
 
       <div className="section-title">
         <div><h2>Explore courses</h2><p aria-live="polite">{loading ? 'Loading courses…' : `${filtered.length} ${filtered.length === 1 ? 'course' : 'courses'} found`}</p></div>
