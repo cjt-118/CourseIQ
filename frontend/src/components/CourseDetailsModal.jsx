@@ -37,7 +37,7 @@ export default function CourseDetailsModal({ course, onClose, savedIds = [], onT
                 }
             } catch (err) {
                 if (!ignore) {
-                    setError('Unablel to load live course details from the backend API.');
+                    setError('Unable to load live course details from the backend API.');
                 }
             } finally {
                 if (!ignore) {
